@@ -1,0 +1,820 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>NLovus Web Studio — Full-Stack Web &amp; App Developer</title>
+    <meta name="description" content="Portofolio resmi NLovus Web Studio — Full-Stack Web & App Developer dari Pontianak, Kalimantan Barat. Jasa pembuatan website katalog, aplikasi web cloud, dan sistem konversi WhatsApp." />
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts: Outfit & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        display: ['Outfit', 'Plus Jakarta Sans', 'sans-serif'],
+                        sans: ['Plus Jakarta Sans', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+                    },
+                    colors: {
+                        navy: '#0B1B3A',
+                        azure: '#1456F0',
+                        azureDeep: '#0B3EC0',
+                        skyAccent: '#0EA5E9',
+                        canvas: '#F3F7FD',
+                        slateText: '#4F6484',
+                    }
+                }
+            }
+        };
+    </script>
+
+    <style>
+        :root {
+            --azure: #1456F0;
+            --azure-deep: #0B3EC0;
+            --sky: #0EA5E9;
+            --navy: #0B1B3A;
+            --slate: #4F6484;
+            --canvas: #F3F7FD;
+            --border-soft: rgba(20, 86, 240, 0.12);
+            --shadow-soft: 0 12px 30px -12px rgba(20, 86, 240, 0.14);
+            --shadow-float: 0 20px 44px -14px rgba(11, 62, 192, 0.24);
+            --spring: cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        * {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html, body {
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
+            background-color: var(--canvas);
+            background-image:
+                radial-gradient(circle at 10% 4%, rgba(14, 165, 233, 0.16), transparent 38%),
+                radial-gradient(circle at 90% 8%, rgba(20, 86, 240, 0.13), transparent 40%),
+                radial-gradient(circle at 50% 95%, rgba(56, 189, 248, 0.10), transparent 45%);
+            background-attachment: fixed;
+            color: var(--navy);
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .glass-nav {
+            background: rgba(255, 255, 255, 0.86);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1px solid rgba(255, 255, 255, 0.94);
+            box-shadow: var(--shadow-soft);
+        }
+
+        .bento-card {
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid var(--border-soft);
+            border-radius: 24px;
+            box-shadow: var(--shadow-soft);
+            transition: transform 0.28s var(--spring), box-shadow 0.28s var(--spring), border-color 0.22s ease;
+        }
+
+        .bento-card:hover {
+            border-color: rgba(20, 86, 240, 0.26);
+            box-shadow: 0 18px 38px -14px rgba(20, 86, 240, 0.20);
+        }
+
+        .hero-mesh {
+            background:
+                radial-gradient(circle at 86% 16%, rgba(56, 189, 248, 0.36), transparent 46%),
+                radial-gradient(circle at 12% 88%, rgba(14, 165, 233, 0.28), transparent 48%),
+                linear-gradient(135deg, #0B1B3A 0%, #102B66 48%, #1456F0 100%);
+            box-shadow: var(--shadow-float);
+        }
+
+        .btn-azure {
+            background: linear-gradient(135deg, var(--azure) 0%, var(--azure-deep) 100%);
+            color: #FFFFFF;
+            box-shadow: 0 10px 22px -8px rgba(20, 86, 240, 0.48);
+        }
+
+        .btn-wa {
+            background: linear-gradient(135deg, #10B981 0%, #059669 100%);
+            color: #FFFFFF;
+            box-shadow: 0 10px 22px -8px rgba(5, 150, 105, 0.44);
+        }
+
+        .tactile {
+            transition: transform 0.2s var(--spring), background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+            cursor: pointer;
+        }
+        .tactile:active {
+            transform: scale(0.97);
+        }
+
+        .soft-input {
+            background: #F5F9FF;
+            border: 1px solid rgba(20, 86, 240, 0.14);
+            border-radius: 14px;
+            color: var(--navy);
+            transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+        }
+        .soft-input:focus {
+            outline: none;
+            background: #FFFFFF;
+            border-color: var(--azure);
+            box-shadow: 0 0 0 4px rgba(20, 86, 240, 0.11);
+        }
+
+        .pill-active {
+            background: linear-gradient(135deg, var(--azure) 0%, var(--azure-deep) 100%) !important;
+            color: #FFFFFF !important;
+            border-color: transparent !important;
+            box-shadow: 0 8px 18px -6px rgba(20, 86, 240, 0.42);
+        }
+
+        @keyframes pulseDot {
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.45); opacity: 0.45; }
+        }
+        .pulse-dot {
+            animation: pulseDot 2s ease-in-out infinite;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- ==================== 1. STICKY FROSTED-GLASS NAVBAR ==================== -->
+    <header class="sticky top-0 z-40 px-3 sm:px-5 pt-3 pb-2">
+        <nav class="max-w-5xl mx-auto glass-nav rounded-full px-3.5 sm:px-5 py-2 flex items-center justify-between gap-3">
+            <!-- Brand Logo -->
+            <a href="#top" class="tactile flex items-center gap-2.5 min-w-0">
+                <span class="w-9 h-9 rounded-full btn-azure flex items-center justify-center shrink-0">
+                    <svg class="w-4 h-4 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="16 18 22 12 16 6"></polyline>
+                        <polyline points="8 6 2 12 8 18"></polyline>
+                    </svg>
+                </span>
+                <div class="leading-tight truncate">
+                    <span class="font-display font-bold text-[15px] sm:text-base tracking-tight text-navy block">NLovus</span>
+                    <span class="text-[10px] font-semibold text-slateText hidden sm:block">Web Studio</span>
+                </div>
+            </a>
+
+            <!-- Desktop Nav Links -->
+            <div class="hidden md:flex items-center gap-1 text-xs font-semibold text-slateText">
+                <a href="#layanan" class="px-3.5 py-2 rounded-full hover:bg-[#EAF2FF] hover:text-azure transition-colors">Layanan</a>
+                <a href="#portofolio" class="px-3.5 py-2 rounded-full hover:bg-[#EAF2FF] hover:text-azure transition-colors">Portofolio</a>
+                <a href="#alur-kerja" class="px-3.5 py-2 rounded-full hover:bg-[#EAF2FF] hover:text-azure transition-colors">Alur Kerja</a>
+                <a href="#konsultasi" class="px-3.5 py-2 rounded-full hover:bg-[#EAF2FF] hover:text-azure transition-colors">Konsultasi</a>
+            </div>
+
+            <!-- Primary WhatsApp CTA -->
+            <a href="https://wa.me/6289531041678?text=Halo%20NLovus%20Web%20Studio%2C%20saya%20tertarik%20konsultasi%20pembuatan%20website%20atau%20aplikasi%20web."
+               target="_blank" rel="noopener noreferrer"
+               class="tactile btn-wa px-4 py-2 rounded-full text-xs font-bold inline-flex items-center gap-1.5 shrink-0">
+                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5Z"/>
+                </svg>
+                <span>Chat WA</span>
+            </a>
+        </nav>
+
+        <!-- Mobile Quick Pill Nav -->
+        <div class="md:hidden max-w-5xl mx-auto mt-2 flex items-center justify-center gap-1.5 overflow-x-auto pb-0.5">
+            <a href="#layanan" class="px-3 py-1.5 rounded-full bg-white/85 border border-[rgba(20,86,240,0.10)] text-[11px] font-semibold text-slateText shrink-0">Layanan</a>
+            <a href="#portofolio" class="px-3 py-1.5 rounded-full bg-white/85 border border-[rgba(20,86,240,0.10)] text-[11px] font-semibold text-slateText shrink-0">Portofolio</a>
+            <a href="#alur-kerja" class="px-3 py-1.5 rounded-full bg-white/85 border border-[rgba(20,86,240,0.10)] text-[11px] font-semibold text-slateText shrink-0">Alur Kerja</a>
+            <a href="#konsultasi" class="px-3 py-1.5 rounded-full bg-white/85 border border-[rgba(20,86,240,0.10)] text-[11px] font-semibold text-azure shrink-0">Konsultasi</a>
+        </div>
+    </header>
+
+    <!-- ==================== MAIN CONTENT ==================== -->
+    <main id="top" class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 pt-3 pb-16 space-y-12 sm:space-y-16">
+
+        <!-- ==================== 2. HERO SECTION ==================== -->
+        <section class="hero-mesh rounded-[28px] p-6 sm:p-10 md:p-12 text-white relative overflow-hidden">
+            <div class="max-w-3xl space-y-5 relative z-10">
+                <!-- Status Pill Badge -->
+                <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/12 border border-white/20 text-[11px] sm:text-xs font-semibold text-white/95">
+                    <span class="relative flex h-2.5 w-2.5">
+                        <span class="pulse-dot absolute inline-flex h-full w-full rounded-full bg-emerald-400"></span>
+                        <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-400"></span>
+                    </span>
+                    <span>Tersedia untuk Proyek Baru &bull; Pontianak &amp; Remote</span>
+                </div>
+
+                <!-- Headline -->
+                <h1 class="font-display font-extrabold text-3xl sm:text-4xl md:text-5xl leading-[1.12] tracking-tight">
+                    Website &amp; Aplikasi Web Full-Stack yang Siap Menghasilkan Klien.
+                </h1>
+
+                <!-- Subtitle -->
+                <p class="text-sm sm:text-base text-white/85 leading-relaxed max-w-2xl">
+                    Pengembangan <strong class="text-white font-semibold">end-to-end</strong> oleh <strong class="text-white font-semibold">NLovus Web Studio</strong> — mulai dari desain antarmuka <em>mobile-first</em> yang elegan, integrasi database cloud &amp; panel admin mandiri, hingga sistem konversi langsung ke WhatsApp Bisnis.
+                </p>
+
+                <!-- CTA Buttons -->
+                <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-1">
+                    <a href="#konsultasi"
+                       class="tactile btn-wa px-6 py-3.5 rounded-full text-xs sm:text-sm font-bold inline-flex items-center justify-center gap-2">
+                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5Z"/>
+                        </svg>
+                        <span>Konsultasi Proyek via WA</span>
+                    </a>
+                    <a href="#portofolio"
+                       class="tactile px-6 py-3.5 rounded-full text-xs sm:text-sm font-bold bg-white/15 hover:bg-white/22 border border-white/25 text-white inline-flex items-center justify-center gap-2">
+                        <span>Lihat Portofolio</span>
+                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>
+                        </svg>
+                    </a>
+                </div>
+
+                <!-- 3 Compact Bento Highlight Badges -->
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-3">
+                    <div class="rounded-2xl bg-white/12 border border-white/15 px-4 py-3 flex items-center gap-3">
+                        <span class="w-9 h-9 rounded-xl bg-skyAccent/25 border border-skyAccent/40 flex items-center justify-center shrink-0 text-sky-200">
+                            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/></svg>
+                        </span>
+                        <div>
+                            <p class="font-display font-bold text-xs sm:text-sm">Mobile-First UI</p>
+                            <p class="text-[11px] text-white/75">Nyaman di semua layar HP</p>
+                        </div>
+                    </div>
+                    <div class="rounded-2xl bg-white/12 border border-white/15 px-4 py-3 flex items-center gap-3">
+                        <span class="w-9 h-9 rounded-xl bg-blue-400/25 border border-blue-300/40 flex items-center justify-center shrink-0 text-blue-100">
+                            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/><path d="M3 12c0 1.66 4 3 9 3s9-1.34 9-3"/></svg>
+                        </span>
+                        <div>
+                            <p class="font-display font-bold text-xs sm:text-sm">Cloud Database &amp; Auth</p>
+                            <p class="text-[11px] text-white/75">Real-time &amp; aman RLS</p>
+                        </div>
+                    </div>
+                    <div class="rounded-2xl bg-white/12 border border-white/15 px-4 py-3 flex items-center gap-3">
+                        <span class="w-9 h-9 rounded-xl bg-emerald-400/25 border border-emerald-300/40 flex items-center justify-center shrink-0 text-emerald-200">
+                            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5Z"/></svg>
+                        </span>
+                        <div>
+                            <p class="font-display font-bold text-xs sm:text-sm">Integrasi WA Bisnis</p>
+                            <p class="text-[11px] text-white/75">Pesan otomatis terformat</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 3. LAYANAN (SERVICES BENTO GRID) ==================== -->
+        <section id="layanan" class="scroll-mt-24 space-y-5">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 px-1">
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-wider text-azure">Layanan Utama</span>
+                    <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-navy mt-0.5">Solusi Digital untuk Bisnis Anda</h2>
+                </div>
+                <p class="text-xs sm:text-sm text-slateText max-w-md">Dirancang ringan, cepat dibuka di jaringan seluler, dan fokus membantu konversi pelanggan.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <!-- Service Card 1 -->
+                <article class="bento-card p-5 sm:p-6 flex flex-col justify-between gap-4">
+                    <div class="space-y-3">
+                        <div class="flex items-center justify-between">
+                            <span class="w-11 h-11 rounded-2xl bg-[#EAF2FF] text-azure flex items-center justify-center">
+                                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/></svg>
+                            </span>
+                            <span class="px-2.5 py-1 rounded-full text-[10px] font-bold bg-[#EAF2FF] text-azure">Paling Populer</span>
+                        </div>
+                        <h3 class="font-display font-bold text-lg text-navy">Website Katalog &amp; Link-in-Bio Bisnis</h3>
+                        <p class="text-xs sm:text-sm text-slateText leading-relaxed">
+                            Cocok untuk agen properti, showroom kendaraan, kuliner, maupun UMKM. Dilengkapi filter kategori interaktif, galeri foto, dan tombol order langsung ke WhatsApp.
+                        </p>
+                    </div>
+                    <button type="button" data-select-service="Website Katalog"
+                            class="tactile w-full sm:w-auto self-start px-4 py-2.5 rounded-full text-xs font-bold bg-[#EAF2FF] hover:bg-[#DCEAFF] text-azure inline-flex items-center justify-center gap-1.5">
+                        <span>Diskusikan Layanan Ini</span>
+                        <span>&rarr;</span>
+                    </button>
+                </article>
+
+                <!-- Service Card 2 -->
+                <article class="bento-card p-5 sm:p-6 flex flex-col justify-between gap-4">
+                    <div class="space-y-3">
+                        <div class="flex items-center justify-between">
+                            <span class="w-11 h-11 rounded-2xl bg-[#E0F2FE] text-skyAccent flex items-center justify-center">
+                                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/><path d="M3 12c0 1.66 4 3 9 3s9-1.34 9-3"/></svg>
+                            </span>
+                            <span class="px-2.5 py-1 rounded-full text-[10px] font-bold bg-[#E0F2FE] text-[#0284C7]">Full-Stack Cloud</span>
+                        </div>
+                        <h3 class="font-display font-bold text-lg text-navy">Aplikasi Web Full-Stack &amp; Database Cloud</h3>
+                        <p class="text-xs sm:text-sm text-slateText leading-relaxed">
+                            Sistem manajemen data real-time dengan login admin aman, proteksi data privat, dan penyimpanan foto cloud menggunakan PostgreSQL / Supabase.
+                        </p>
+                    </div>
+                    <button type="button" data-select-service="Aplikasi Web Full-Stack"
+                            class="tactile w-full sm:w-auto self-start px-4 py-2.5 rounded-full text-xs font-bold bg-[#EAF2FF] hover:bg-[#DCEAFF] text-azure inline-flex items-center justify-center gap-1.5">
+                        <span>Diskusikan Layanan Ini</span>
+                        <span>&rarr;</span>
+                    </button>
+                </article>
+
+                <!-- Service Card 3 -->
+                <article class="bento-card p-5 sm:p-6 flex flex-col justify-between gap-4">
+                    <div class="space-y-3">
+                        <div class="flex items-center justify-between">
+                            <span class="w-11 h-11 rounded-2xl bg-[#ECFDF5] text-[#059669] flex items-center justify-center">
+                                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+                            </span>
+                            <span class="px-2.5 py-1 rounded-full text-[10px] font-bold bg-[#ECFDF5] text-[#059669]">High Conversion</span>
+                        </div>
+                        <h3 class="font-display font-bold text-lg text-navy">Landing Page &amp; Sistem Konversi WhatsApp</h3>
+                        <p class="text-xs sm:text-sm text-slateText leading-relaxed">
+                            Halaman penawaran jasa atau produk yang cepat dimuat, dilengkapi formulir brief terstruktur agar calon pembeli langsung masuk ke WhatsApp Bisnis dengan data lengkap.
+                        </p>
+                    </div>
+                    <button type="button" data-select-service="Landing Page Bisnis"
+                            class="tactile w-full sm:w-auto self-start px-4 py-2.5 rounded-full text-xs font-bold bg-[#EAF2FF] hover:bg-[#DCEAFF] text-azure inline-flex items-center justify-center gap-1.5">
+                        <span>Diskusikan Layanan Ini</span>
+                        <span>&rarr;</span>
+                    </button>
+                </article>
+
+                <!-- Service Card 4 -->
+                <article class="bento-card p-5 sm:p-6 flex flex-col justify-between gap-4">
+                    <div class="space-y-3">
+                        <div class="flex items-center justify-between">
+                            <span class="w-11 h-11 rounded-2xl bg-[#EEF2FF] text-[#4F46E5] flex items-center justify-center">
+                                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+                            </span>
+                            <span class="px-2.5 py-1 rounded-full text-[10px] font-bold bg-[#EEF2FF] text-[#4F46E5]">Custom Build</span>
+                        </div>
+                        <h3 class="font-display font-bold text-lg text-navy">Custom Web Tools &amp; Aplikasi Khusus</h3>
+                        <p class="text-xs sm:text-sm text-slateText leading-relaxed">
+                            Pengembangan aplikasi web kustom sesuai alur kerja operasional bisnis, dashboard internal, generator konten, maupun tools produktivitas bagi kreator digital.
+                        </p>
+                    </div>
+                    <button type="button" data-select-service="Custom Web App"
+                            class="tactile w-full sm:w-auto self-start px-4 py-2.5 rounded-full text-xs font-bold bg-[#EAF2FF] hover:bg-[#DCEAFF] text-azure inline-flex items-center justify-center gap-1.5">
+                        <span>Diskusikan Layanan Ini</span>
+                        <span>&rarr;</span>
+                    </button>
+                </article>
+            </div>
+        </section>
+
+        <!-- ==================== 4. PORTOFOLIO KARYA ==================== -->
+        <section id="portofolio" class="scroll-mt-24 space-y-5">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 px-1">
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-wider text-azure">Portofolio Karya</span>
+                    <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-navy mt-0.5">Proyek Unggulan</h2>
+                </div>
+                <p class="text-xs sm:text-sm text-slateText">Aplikasi web produksi yang aktif digunakan dan terintegrasi cloud.</p>
+            </div>
+
+            <!-- Featured Hero Project Card: KalbarHunian -->
+            <div class="bento-card overflow-hidden">
+                <div class="grid grid-cols-1 lg:grid-cols-12">
+                    <!-- Visual HTML/CSS UI Preview Mockup (No external images) -->
+                    <div class="lg:col-span-5 p-6 sm:p-8 flex items-center justify-center relative overflow-hidden"
+                         style="background: linear-gradient(145deg, #0B1B3A 0%, #1456F0 65%, #0EA5E9 100%);">
+                        <!-- Phone Frame Mockup -->
+                        <div class="w-full max-w-[260px] bg-[#F3F7FD] rounded-[28px] p-3 shadow-2xl border-4 border-white/20 text-navy">
+                            <!-- Mini Top Bar -->
+                            <div class="bg-white rounded-full px-3 py-1.5 flex items-center justify-between shadow-sm mb-2.5">
+                                <div class="flex items-center gap-1.5">
+                                    <span class="w-4 h-4 rounded-full bg-azure inline-block"></span>
+                                    <span class="font-display font-bold text-[10px]">KalbarHunian</span>
+                                </div>
+                                <span class="px-2 py-0.5 rounded-full bg-emerald-500 text-white text-[8px] font-bold">WA</span>
+                            </div>
+                            <!-- Mini Hero -->
+                            <div class="rounded-2xl p-3 text-white mb-2.5" style="background: linear-gradient(135deg, #1456F0, #0B3EC0);">
+                                <span class="inline-block px-1.5 py-0.5 rounded-full bg-white/20 text-[7px] font-semibold mb-1">Agen Terverifikasi • Kalbar</span>
+                                <p class="font-display font-bold text-xs leading-tight">Katalog Properti Kalbar</p>
+                                <div class="grid grid-cols-3 gap-1 mt-2 text-center">
+                                    <div class="bg-white/15 rounded-lg py-1"><span class="font-bold text-[9px] block">12</span><span class="text-[6px] opacity-80">Unit</span></div>
+                                    <div class="bg-white/15 rounded-lg py-1"><span class="font-bold text-[9px] block">19</span><span class="text-[6px] opacity-80">Wilayah</span></div>
+                                    <div class="bg-white/15 rounded-lg py-1"><span class="font-bold text-[9px] block">Cloud</span><span class="text-[6px] opacity-80">Sync</span></div>
+                                </div>
+                            </div>
+                            <!-- Mini Property Card -->
+                            <div class="bg-white rounded-2xl p-2.5 border border-[rgba(20,86,240,0.12)] space-y-1.5">
+                                <div class="h-16 rounded-xl bg-gradient-to-br from-[#DBEAFE] to-[#BAE6FD] flex items-center justify-between px-3">
+                                    <span class="px-1.5 py-0.5 rounded-full bg-azure text-white text-[7px] font-bold">Komersil</span>
+                                    <span class="px-1.5 py-0.5 rounded-full bg-navy/75 text-white text-[7px] font-semibold">15 Foto</span>
+                                </div>
+                                <div>
+                                    <p class="text-[8px] font-bold text-azure">Pontianak Tenggara</p>
+                                    <p class="font-display font-bold text-[10px] truncate">Paris 2 Courtyard Residence</p>
+                                    <div class="flex items-center justify-between mt-1">
+                                        <span class="font-bold text-[10px] text-navy">Rp 1,45 M</span>
+                                        <span class="px-2 py-0.5 rounded-full bg-emerald-500 text-white text-[7px] font-bold">Tanya WA</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Project Details -->
+                    <div class="lg:col-span-7 p-6 sm:p-8 flex flex-col justify-between gap-5">
+                        <div class="space-y-3.5">
+                            <!-- Tags -->
+                            <div class="flex flex-wrap items-center gap-1.5">
+                                <span class="px-2.5 py-1 rounded-full text-[10px] font-bold bg-[#ECFDF5] text-[#059669]">Live Production</span>
+                                <span class="px-2.5 py-1 rounded-full text-[10px] font-bold bg-[#EAF2FF] text-azure">Full-Stack</span>
+                                <span class="px-2.5 py-1 rounded-full text-[10px] font-bold bg-[#E0F2FE] text-[#0284C7]">Supabase Cloud</span>
+                                <span class="px-2.5 py-1 rounded-full text-[10px] font-bold bg-[#F1F5F9] text-slateText">Mobile-First</span>
+                            </div>
+
+                            <h3 class="font-display font-extrabold text-xl sm:text-2xl text-navy leading-snug">
+                                KalbarHunian — Platform Portfolio &amp; Katalog Agen Properti
+                            </h3>
+
+                            <p class="text-xs sm:text-sm text-slateText leading-relaxed">
+                                Aplikasi web katalog properti modern untuk agen perumahan KPR Subsidi &amp; Komersil di Pontianak dan seluruh Kalimantan Barat. Dibangun dengan arsitektur Full-Stack agar seluruh data listing, foto, dan profil agen tersinkronisasi instan ke semua perangkat.
+                            </p>
+
+                            <!-- Feature Highlights -->
+                            <ul class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-navy font-medium pt-1">
+                                <li class="flex items-start gap-2">
+                                    <span class="text-azure font-bold mt-0.5">&#10003;</span>
+                                    <span>Pemetaan 19 wilayah administratif Kalbar</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <span class="text-azure font-bold mt-0.5">&#10003;</span>
+                                    <span>Privasi lokasi anti-bypass (Row Level Security)</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <span class="text-azure font-bold mt-0.5">&#10003;</span>
+                                    <span>Galeri hingga 15 foto/unit + Darkroom Lightbox</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <span class="text-azure font-bold mt-0.5">&#10003;</span>
+                                    <span>Agent Studio cloud &amp; Generator Caption otomatis</span>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <!-- Action Buttons -->
+                        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 pt-2 border-t border-[rgba(20,86,240,0.08)]">
+                            <a href="https://nlovus.github.io/kalbar-hunian/" target="_blank" rel="noopener noreferrer"
+                               class="tactile btn-azure px-5 py-3 rounded-full text-xs font-bold inline-flex items-center justify-center gap-2">
+                                <span>Buka Live Demo</span>
+                                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M7 17 17 7M7 7h10v10"/></svg>
+                            </a>
+                            <a href="https://github.com/NLovus/kalbar-hunian" target="_blank" rel="noopener noreferrer"
+                               class="tactile px-5 py-3 rounded-full text-xs font-bold bg-[#F0F6FF] hover:bg-[#E2EEFF] text-navy inline-flex items-center justify-center gap-2">
+                                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
+                                <span>Lihat Repository</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tech Stack Strip -->
+            <div class="bento-card p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <span class="text-xs font-bold text-navy shrink-0">Teknologi &amp; Stack:</span>
+                <div class="flex flex-wrap items-center gap-2">
+                    <span class="px-3 py-1.5 rounded-full text-[11px] font-semibold bg-[#F5F9FF] border border-[rgba(20,86,240,0.12)] text-navy">HTML5 &amp; CSS3</span>
+                    <span class="px-3 py-1.5 rounded-full text-[11px] font-semibold bg-[#F5F9FF] border border-[rgba(20,86,240,0.12)] text-navy">JavaScript (ES6+)</span>
+                    <span class="px-3 py-1.5 rounded-full text-[11px] font-semibold bg-[#F5F9FF] border border-[rgba(20,86,240,0.12)] text-navy">Tailwind CSS</span>
+                    <span class="px-3 py-1.5 rounded-full text-[11px] font-semibold bg-[#EAF2FF] border border-[rgba(20,86,240,0.18)] text-azure">Supabase (PostgreSQL, Auth, Storage)</span>
+                    <span class="px-3 py-1.5 rounded-full text-[11px] font-semibold bg-[#F5F9FF] border border-[rgba(20,86,240,0.12)] text-navy">REST API</span>
+                    <span class="px-3 py-1.5 rounded-full text-[11px] font-semibold bg-[#F5F9FF] border border-[rgba(20,86,240,0.12)] text-navy">GitHub Pages &amp; Cloud Deployment</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 5. ALUR KERJA (4 STEPS) ==================== -->
+        <section id="alur-kerja" class="scroll-mt-24 space-y-5">
+            <div class="px-1">
+                <span class="text-xs font-bold uppercase tracking-wider text-azure">Alur Kerja</span>
+                <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-navy mt-0.5">Proses Cepat &amp; Transparan</h2>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+                <div class="bento-card p-5 space-y-2.5">
+                    <span class="inline-flex items-center justify-center w-9 h-9 rounded-xl bg-[#EAF2FF] font-display font-extrabold text-sm text-azure">01</span>
+                    <h3 class="font-display font-bold text-base text-navy">Diskusi &amp; Brief</h3>
+                    <p class="text-xs text-slateText leading-relaxed">Ceritakan kebutuhan bisnis, target fitur, dan contoh referensi Anda via WhatsApp.</p>
+                </div>
+                <div class="bento-card p-5 space-y-2.5">
+                    <span class="inline-flex items-center justify-center w-9 h-9 rounded-xl bg-[#E0F2FE] font-display font-extrabold text-sm text-[#0284C7]">02</span>
+                    <h3 class="font-display font-bold text-base text-navy">Konsep &amp; Prototipe</h3>
+                    <p class="text-xs text-slateText leading-relaxed">Penyusunan struktur tampilan <em>mobile-first</em> yang cepat, rapi, dan sesuai karakter brand.</p>
+                </div>
+                <div class="bento-card p-5 space-y-2.5">
+                    <span class="inline-flex items-center justify-center w-9 h-9 rounded-xl bg-[#EEF2FF] font-display font-extrabold text-sm text-[#4F46E5]">03</span>
+                    <h3 class="font-display font-bold text-base text-navy">Bangun Full-Stack</h3>
+                    <p class="text-xs text-slateText leading-relaxed">Integrasi antarmuka frontend, database cloud, autentikasi aman, dan panel kelola mandiri.</p>
+                </div>
+                <div class="bento-card p-5 space-y-2.5">
+                    <span class="inline-flex items-center justify-center w-9 h-9 rounded-xl bg-[#ECFDF5] font-display font-extrabold text-sm text-[#059669]">04</span>
+                    <h3 class="font-display font-bold text-base text-navy">Tayang &amp; Pendampingan</h3>
+                    <p class="text-xs text-slateText leading-relaxed">Website langsung online, siap dibagikan ke pelanggan, lengkap dengan panduan penggunaan.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 6. INTERACTIVE BRIEF BUILDER & KONTAK LANGSUNG ==================== -->
+        <section id="konsultasi" class="scroll-mt-24 space-y-5">
+            <div class="px-1">
+                <span class="text-xs font-bold uppercase tracking-wider text-azure">Mulai Proyek Anda</span>
+                <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-navy mt-0.5">Brief Proyek &amp; Kontak Langsung</h2>
+                <p class="text-xs sm:text-sm text-slateText mt-1">Isi ringkasan kebutuhan di bawah ini — pesan akan otomatis tersusun rapi untuk langsung dikirim ke WhatsApp Bisnis kami.</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+                <!-- Interactive Brief Builder Form -->
+                <form id="brief-form" class="lg:col-span-7 bento-card p-5 sm:p-7 space-y-5">
+                    <!-- Service Selection Pills -->
+                    <div class="space-y-2">
+                        <label class="text-xs font-bold text-navy block">1. Pilih Jenis Layanan</label>
+                        <div id="service-pills" class="flex flex-wrap gap-2">
+                            <button type="button" data-service="Website Katalog" class="svc-pill pill-active tactile px-3.5 py-2 rounded-full text-xs font-semibold border border-[rgba(20,86,240,0.16)] bg-white text-slateText">Website Katalog</button>
+                            <button type="button" data-service="Aplikasi Web Full-Stack" class="svc-pill tactile px-3.5 py-2 rounded-full text-xs font-semibold border border-[rgba(20,86,240,0.16)] bg-white text-slateText">Aplikasi Web Full-Stack</button>
+                            <button type="button" data-service="Landing Page Bisnis" class="svc-pill tactile px-3.5 py-2 rounded-full text-xs font-semibold border border-[rgba(20,86,240,0.16)] bg-white text-slateText">Landing Page Bisnis</button>
+                            <button type="button" data-service="Custom Web App" class="svc-pill tactile px-3.5 py-2 rounded-full text-xs font-semibold border border-[rgba(20,86,240,0.16)] bg-white text-slateText">Custom Web App</button>
+                        </div>
+                    </div>
+
+                    <!-- Name & Timeline -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                        <div class="space-y-1.5">
+                            <label for="b-name" class="text-xs font-bold text-navy block">2. Nama / Nama Usaha</label>
+                            <input type="text" id="b-name" placeholder="Contoh: Budi / Properti Pontianak" class="soft-input w-full px-3.5 py-2.5 text-xs sm:text-sm" />
+                        </div>
+                        <div class="space-y-1.5">
+                            <label for="b-timeline" class="text-xs font-bold text-navy block">3. Target Waktu</label>
+                            <select id="b-timeline" class="soft-input w-full px-3.5 py-2.5 text-xs sm:text-sm font-medium">
+                                <option value="Secepatnya (< 1 Minggu)">Secepatnya (&lt; 1 Minggu)</option>
+                                <option value="1–2 Minggu">1–2 Minggu</option>
+                                <option value="Fleksibel / Diskusi Dulu" selected>Fleksibel / Diskusi Dulu</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Description -->
+                    <div class="space-y-1.5">
+                        <label for="b-desc" class="text-xs font-bold text-navy block">4. Deskripsi Singkat Kebutuhan / Referensi</label>
+                        <textarea id="b-desc" rows="3" placeholder="Ceritakan fitur yang diinginkan (mis. katalog unit seperti KalbarHunian, upload foto mandiri, tombol order WA...)" class="soft-input w-full px-3.5 py-2.5 text-xs sm:text-sm leading-relaxed"></textarea>
+                    </div>
+
+                    <!-- Live Preview Toggle -->
+                    <div class="rounded-2xl bg-[#F5F9FF] border border-[rgba(20,86,240,0.10)] p-3.5 space-y-2">
+                        <div class="flex items-center justify-between">
+                            <span class="text-[11px] font-bold uppercase tracking-wider text-azure">Pratinjau Pesan WhatsApp</span>
+                            <button type="button" id="toggle-preview-btn" class="text-[11px] font-semibold text-slateText underline">Sembunyikan</button>
+                        </div>
+                        <pre id="brief-preview" class="text-[11px] sm:text-xs text-slateText whitespace-pre-wrap font-sans leading-relaxed m-0"></pre>
+                    </div>
+
+                    <!-- Action Buttons -->
+                    <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 pt-1">
+                        <button type="submit" class="tactile btn-wa flex-1 py-3.5 px-5 rounded-full text-xs sm:text-sm font-bold inline-flex items-center justify-center gap-2">
+                            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5Z"/></svg>
+                            <span>Kirim Brief ke WhatsApp</span>
+                        </button>
+                        <button type="button" id="copy-brief-btn" class="tactile py-3.5 px-5 rounded-full text-xs sm:text-sm font-bold bg-[#EAF2FF] hover:bg-[#DCEAFF] text-azure inline-flex items-center justify-center gap-1.5 shrink-0">
+                            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                            <span>Salin Template Brief</span>
+                        </button>
+                    </div>
+                </form>
+
+                <!-- Direct Contact Cards -->
+                <div class="lg:col-span-5 space-y-3.5">
+                    <!-- WhatsApp Card -->
+                    <a href="https://wa.me/6289531041678?text=Halo%20NLovus%20Web%20Studio%2C%20saya%20ingin%20berdiskusi%20mengenai%20pembuatan%20website%20atau%20aplikasi."
+                       target="_blank" rel="noopener noreferrer"
+                       class="bento-card tactile p-5 flex items-center justify-between gap-3 group">
+                        <div class="flex items-center gap-3.5 min-w-0">
+                            <span class="w-11 h-11 rounded-2xl bg-[#ECFDF5] text-[#059669] flex items-center justify-center shrink-0">
+                                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5Z"/></svg>
+                            </span>
+                            <div class="min-w-0">
+                                <p class="text-[11px] font-bold uppercase tracking-wider text-[#059669]">WhatsApp Bisnis</p>
+                                <p class="font-display font-bold text-base text-navy truncate">0895-3104-1678</p>
+                                <p class="text-[11px] text-slateText">Respon cepat untuk konsultasi proyek</p>
+                            </div>
+                        </div>
+                        <span class="w-8 h-8 rounded-full bg-[#ECFDF5] text-[#059669] flex items-center justify-center shrink-0 group-hover:translate-x-0.5 transition-transform">&rarr;</span>
+                    </a>
+
+                    <!-- Email Card -->
+                    <div class="bento-card p-5 flex items-center justify-between gap-3">
+                        <a href="mailto:hendriragiln@gmail.com" class="flex items-center gap-3.5 min-w-0 flex-1">
+                            <span class="w-11 h-11 rounded-2xl bg-[#EAF2FF] text-azure flex items-center justify-center shrink-0">
+                                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+                            </span>
+                            <div class="min-w-0">
+                                <p class="text-[11px] font-bold uppercase tracking-wider text-azure">Email Resmi</p>
+                                <p class="font-display font-bold text-sm sm:text-base text-navy truncate">hendriragiln@gmail.com</p>
+                                <p class="text-[11px] text-slateText">Kirim proposal atau dokumen proyek</p>
+                            </div>
+                        </a>
+                        <button type="button" id="copy-email-btn" class="tactile px-3 py-1.5 rounded-full text-[11px] font-bold bg-[#EAF2FF] hover:bg-[#DCEAFF] text-azure shrink-0">
+                            Salin
+                        </button>
+                    </div>
+
+                    <!-- GitHub Card -->
+                    <a href="https://github.com/NLovus" target="_blank" rel="noopener noreferrer"
+                       class="bento-card tactile p-5 flex items-center justify-between gap-3 group">
+                        <div class="flex items-center gap-3.5 min-w-0">
+                            <span class="w-11 h-11 rounded-2xl bg-[#0B1B3A] text-white flex items-center justify-center shrink-0">
+                                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
+                            </span>
+                            <div class="min-w-0">
+                                <p class="text-[11px] font-bold uppercase tracking-wider text-slateText">GitHub Portfolio</p>
+                                <p class="font-display font-bold text-base text-navy truncate">github.com/NLovus</p>
+                                <p class="text-[11px] text-slateText">Lihat kode &amp; proyek open-source</p>
+                            </div>
+                        </div>
+                        <span class="w-8 h-8 rounded-full bg-[#F0F6FF] text-navy flex items-center justify-center shrink-0 group-hover:translate-x-0.5 transition-transform">&rarr;</span>
+                    </a>
+
+                    <!-- Location Info -->
+                    <div class="rounded-2xl px-4 py-3 bg-white/70 border border-[rgba(20,86,240,0.10)] flex items-center gap-2.5 text-xs text-slateText">
+                        <svg class="w-4 h-4 text-azure shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+                        <span>Berbasis di <strong class="text-navy">Pontianak, Kalimantan Barat</strong> &mdash; Melayani Klien Seluruh Indonesia.</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ==================== 7. CLEAN FOOTER ==================== -->
+    <footer class="border-t border-[rgba(20,86,240,0.10)] bg-white/75 backdrop-blur-md">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 py-6 text-center">
+            <p class="text-xs font-medium text-slateText">
+                <strong class="text-navy font-display">NLovus Web Studio</strong> &copy; 2026 &bull; Full-Stack Web &amp; App Developer &bull; Pontianak, Kalimantan Barat.
+            </p>
+        </div>
+    </footer>
+
+    <!-- ==================== FLOATING TOAST NOTIFICATION ==================== -->
+    <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 hidden pointer-events-none">
+        <div class="px-4 py-2.5 rounded-full text-xs font-semibold text-white shadow-xl whitespace-nowrap" style="background: rgba(11, 27, 58, 0.94);">
+            <span id="toast-msg">Berhasil disalin</span>
+        </div>
+    </div>
+
+    <!-- ==================== INTERACTIVE SCRIPT ==================== -->
+    <script>
+        (function () {
+            'use strict';
+
+            const WA_NUMBER = '6289531041678';
+            const EMAIL_ADDR = 'hendriragiln@gmail.com';
+
+            let selectedService = 'Website Katalog';
+            let previewVisible = true;
+            let toastTimer = null;
+
+            const $ = (id) => document.getElementById(id);
+
+            function showToast(msg) {
+                const toast = $('toast');
+                const msgEl = $('toast-msg');
+                if (!toast || !msgEl) return;
+                msgEl.textContent = msg;
+                toast.classList.remove('hidden');
+                clearTimeout(toastTimer);
+                toastTimer = setTimeout(() => toast.classList.add('hidden'), 2400);
+            }
+
+            function copyToClipboard(text, successMsg) {
+                const ta = document.createElement('textarea');
+                ta.value = text;
+                ta.setAttribute('readonly', '');
+                ta.style.cssText = 'position:fixed;opacity:0;left:-9999px;';
+                document.body.appendChild(ta);
+                ta.select();
+                try {
+                    document.execCommand('copy');
+                    showToast(successMsg || 'Berhasil disalin');
+                } catch (err) {
+                    showToast('Gagal menyalin teks');
+                }
+                document.body.removeChild(ta);
+            }
+
+            function buildBriefMessage() {
+                const name = ($('b-name')?.value || '').trim() || '[Nama / Usaha Anda]';
+                const timeline = $('b-timeline')?.value || 'Fleksibel / Diskusi Dulu';
+                const desc = ($('b-desc')?.value || '').trim() || '[Ceritakan kebutuhan singkat proyek Anda]';
+
+                return [
+                    'Halo NLovus Web Studio, saya ingin konsultasi pembuatan proyek:',
+                    '',
+                    '• Layanan: ' + selectedService,
+                    '• Nama / Usaha: ' + name,
+                    '• Target Waktu: ' + timeline,
+                    '• Kebutuhan: ' + desc,
+                    '',
+                    'Mohon info estimasi pengerjaan dan biayanya. Terima kasih!'
+                ].join('\n');
+            }
+
+            function updatePreview() {
+                const previewEl = $('brief-preview');
+                if (previewEl) {
+                    previewEl.textContent = buildBriefMessage();
+                }
+            }
+
+            function setActiveService(serviceName) {
+                selectedService = serviceName;
+                document.querySelectorAll('.svc-pill').forEach((btn) => {
+                    const isMatch = btn.getAttribute('data-service') === serviceName;
+                    btn.classList.toggle('pill-active', isMatch);
+                });
+                updatePreview();
+            }
+
+            // Service pill toggles in Brief Builder
+            document.querySelectorAll('.svc-pill').forEach((btn) => {
+                btn.addEventListener('click', () => {
+                    setActiveService(btn.getAttribute('data-service') || 'Website Katalog');
+                });
+            });
+
+            // "Diskusikan Layanan Ini" buttons on Service cards
+            document.querySelectorAll('[data-select-service]').forEach((btn) => {
+                btn.addEventListener('click', () => {
+                    const svc = btn.getAttribute('data-select-service');
+                    if (svc) setActiveService(svc);
+                    const target = $('konsultasi');
+                    if (target) {
+                        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    }
+                    setTimeout(() => {
+                        $('b-name')?.focus();
+                    }, 450);
+                });
+            });
+
+            // Live preview updates on input
+            ['b-name', 'b-timeline', 'b-desc'].forEach((id) => {
+                const el = $(id);
+                if (el) {
+                    el.addEventListener('input', updatePreview);
+                    el.addEventListener('change', updatePreview);
+                }
+            });
+
+            // Toggle preview visibility
+            const toggleBtn = $('toggle-preview-btn');
+            if (toggleBtn) {
+                toggleBtn.addEventListener('click', () => {
+                    previewVisible = !previewVisible;
+                    const pre = $('brief-preview');
+                    if (pre) pre.classList.toggle('hidden', !previewVisible);
+                    toggleBtn.textContent = previewVisible ? 'Sembunyikan' : 'Tampilkan';
+                });
+            }
+
+            // Submit form -> Open WhatsApp
+            const briefForm = $('brief-form');
+            if (briefForm) {
+                briefForm.addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    const msg = buildBriefMessage();
+                    const url = 'https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(msg);
+                    window.open(url, '_blank', 'noopener,noreferrer');
+                });
+            }
+
+            // Copy Brief Template button
+            const copyBriefBtn = $('copy-brief-btn');
+            if (copyBriefBtn) {
+                copyBriefBtn.addEventListener('click', () => {
+                    copyToClipboard(buildBriefMessage(), 'Template brief disalin!');
+                });
+            }
+
+            // Copy Email button
+            const copyEmailBtn = $('copy-email-btn');
+            if (copyEmailBtn) {
+                copyEmailBtn.addEventListener('click', () => {
+                    copyToClipboard(EMAIL_ADDR, 'Email hendriragiln@gmail.com disalin');
+                });
+            }
+
+            // Initial render
+            updatePreview();
+        })();
+    </script>
+</body>
+</html>
